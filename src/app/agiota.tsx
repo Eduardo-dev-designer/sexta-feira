@@ -1,6 +1,13 @@
 
 import { useState } from "react";
-import { View, Text, Button, TextInput, StyleSheet,} from "react-native";
+import {
+  View,
+  Text,
+  Button,
+  TextInput,
+  StyleSheet,
+  Alert,
+} from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
 
 type Produto = {
@@ -23,6 +30,7 @@ export default function Orcamento() {
 
   const [qtd, setQtd] = useState("1");
 
+  // Resumo do orçamento
   if (produto) {
     const produtoRecebido: Produto = JSON.parse(produto);
     const quantidadeNumero = Number(quantidade);
@@ -56,6 +64,7 @@ export default function Orcamento() {
     );
   }
 
+  // Seleção do produto
   return (
     <View style={styles.container}>
       <Text style={styles.titulo}>Orçamento</Text>
@@ -108,8 +117,16 @@ export default function Orcamento() {
       <Button
         title="Calcular orçamento"
         onPress={() => {
+          if (
+            Number(qtd) < 1 ||
+            !Number.isInteger(Number(qtd))
+          ) {
+            Alert.alert("Atenção", "Digite uma quantidade válida.");
+            return;
+          }
+
           router.push({
-            pathname: "/orcamento",
+            pathname: "/agiota",
             params: {
               produto: JSON.stringify(produtoSelecionado),
               quantidade: qtd,
